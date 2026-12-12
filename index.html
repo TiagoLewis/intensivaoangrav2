@@ -1,5 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Meta Pixel (carrega já no <head>: PageView dispara no primeiro instante) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','828102750053261');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=828102750053261&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+
 <title>Intensivão GCM Angra dos Reis | Instituto Souto</title>
 <meta name="description" content="Intensivão GCM Angra dos Reis: em 45 dias, estude somente o necessário, em cima do padrão da banca do concurso. Garantia de 7 dias e acesso até a prova.">
 <meta name="theme-color" content="#040B26">
@@ -47,4 +56,35 @@ a:focus-visible,summary:focus-visible{outline:3px solid #7FA2FF;outline-offset:3
 <footer style="background: #040B26; padding: 36px 0"><div style="max-width: 1160px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px"><picture><source srcset="img/logo-souto.webp" type="image/webp"><img loading="lazy" decoding="async" src="img/logo-souto.png" width="182" height="72" alt="Instituto Souto" style="width: 130px; height: auto"></picture><a href="https://instagram.com/profismaelsouto" style="color: #FFFFFF; font-size: 17px; padding: 12px 0">@profismaelsouto</a><p style="margin: 0; font-size: 15px; color: #C9D4F5">© 2026 Instituto Souto. Curso preparatório sem vínculo com a Prefeitura de Angra dos Reis ou com o IDIB.</p></div></footer>
 </main>
 <script>(function(){var v=document.querySelectorAll('video.demo');function go(e){if(!e.src){e.src=e.dataset.src;var p=e.play();p&&p.catch(function(){})}}if(!('IntersectionObserver' in window)){v.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);io.unobserve(x.target)}})},{rootMargin:'300px'});v.forEach(function(e){io.observe(e)})})();</script>
+<!-- Meta Pixel: InitiateCheckout no clique do checkout Hubla -->
+<script>
+document.querySelectorAll('a[href*="pay.hub.la"]').forEach(function(a){a.addEventListener('click',function(){try{if(window.fbq)fbq('track','InitiateCheckout')}catch(e){}})});
+</script>
+<!-- Hubla: rastreamento de UTMs (tag da conta, vale para todas as paginas) -->
+<script src="https://data.hub.la/hub.min.js?wk=wk_ge7WD9tOLUSjFyTnQ2jzczczeEO2" defer></script>
+<!-- Checkout Hubla: repassa UTMs/fbclid da URL; sem origem usa organico/site -->
+<script>
+(function(){
+  var KEYS=/^(utm_[a-z_]+|fbclid|gclid|ttclid|sck|src|xcod)$/i,K='is_trk',p={};
+  try{p=JSON.parse(sessionStorage.getItem(K)||'{}')}catch(e){}
+  new URLSearchParams(location.search).forEach(function(v,k){if(KEYS.test(k)&&v)p[k]=v});
+  try{sessionStorage.setItem(K,JSON.stringify(p))}catch(e){}
+  var DEF={utm_source:'organico',utm_medium:'site',utm_campaign:'intensivo-angra'};
+  function bad(v){return !v||/^teste/i.test(v)}
+  function fix(a){
+    if(!a||!a.href)return;
+    try{var u=new URL(a.href);if(!/(^|\.)hub\.la$/.test(u.hostname))return;
+      for(var k in p)u.searchParams.set(k,p[k]);
+      u.searchParams.forEach(function(v,k){if(/^utm_/i.test(k)&&bad(v)&&!p[k])u.searchParams.delete(k)});
+      for(var d in DEF){if(bad(u.searchParams.get(d)))u.searchParams.set(d,DEF[d])}
+      if(a.href!==u.toString())a.href=u.toString();
+    }catch(e){}
+  }
+  function all(){document.querySelectorAll('a[href*="hub.la"]').forEach(fix)}
+  ['pointerdown','click','auxclick','contextmenu','focusin'].forEach(function(ev){
+    document.addEventListener(ev,function(e){fix(e.target.closest&&e.target.closest('a[href]'))},true);
+  });
+  all();
+})();
+</script>
 </body></html>
